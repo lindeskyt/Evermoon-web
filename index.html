@@ -1020,6 +1020,329 @@
         display: none;
       }
     }
+
+    /* A quieter, more photographic winter palette keeps the scene cohesive. */
+    :root {
+      --snow-white: #f5f7f7;
+      --christmas-red: #a9363d;
+      --christmas-green: #315b4a;
+      --winter-blue: #b7d0df;
+    }
+
+    .stage {
+      background: #07111d;
+      isolation: isolate;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 54% 46% at 50% 49%, transparent 25%, rgba(3, 10, 18, 0.32) 100%),
+        linear-gradient(180deg, rgba(4, 10, 19, 0.28), rgba(4, 10, 19, 0.1) 38%, rgba(4, 10, 17, 0.26));
+    }
+
+    .sky-night {
+      background:
+        radial-gradient(ellipse 48% 42% at 68% 65%, rgba(194, 215, 225, 0.13) 0%, rgba(96, 129, 153, 0.07) 44%, transparent 76%),
+        radial-gradient(ellipse 62% 48% at 23% 34%, rgba(66, 91, 123, 0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #07111f 0%, #0b1a2b 48%, #182b3d 78%, #8199a6 100%);
+    }
+
+    .sky-dawn {
+      background:
+        radial-gradient(ellipse 72% 45% at 14% 84%, rgba(224, 152, 126, 0.38) 0%, rgba(147, 78, 82, 0.18) 38%, transparent 76%),
+        linear-gradient(180deg, #18243a 0%, #38475e 42%, #685a6a 76%, #a4786a 100%);
+    }
+
+    .sky-day {
+      background:
+        radial-gradient(ellipse 88% 48% at 50% 82%, rgba(231, 241, 242, 0.34) 0%, rgba(158, 186, 202, 0.18) 48%, transparent 78%),
+        linear-gradient(180deg, #13263c 0%, #27445a 48%, #506778 82%, #83949b 100%);
+    }
+
+    .sky-sunset {
+      background:
+        radial-gradient(ellipse 72% 46% at 86% 84%, rgba(218, 142, 113, 0.42) 0%, rgba(126, 57, 67, 0.2) 39%, transparent 76%),
+        linear-gradient(180deg, #151d32 0%, #303c56 42%, #694e58 76%, #9a6e5d 100%);
+    }
+
+    .earth-landscape > .terrain-theme {
+      filter: saturate(0.68) brightness(0.84) contrast(1.04);
+    }
+
+    .earth-landscape > .terrain-night {
+      filter: saturate(0.62) brightness(0.84) contrast(1.06);
+    }
+
+    @keyframes track-visibility {
+      0% { border-color: rgba(255, 224, 178, 0.08); }
+      25% { border-color: rgba(255, 255, 255, 0.1); }
+      50% { border-color: rgba(255, 198, 152, 0.08); }
+      75% { border-color: rgba(190, 213, 221, 0.08); }
+      100% { border-color: rgba(255, 224, 178, 0.08); }
+    }
+
+    .snow-cover {
+      height: 72%;
+      clip-path: none;
+      border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+      background:
+        radial-gradient(ellipse 76% 34% at 48% 43%, rgba(255, 255, 255, 0.96), transparent 74%),
+        linear-gradient(180deg, #edf2f2 0%, #d8e2e4 52%, #a9bbc1 100%);
+      filter: drop-shadow(0 -5px 12px rgba(205, 225, 233, 0.2));
+    }
+
+    .christmas-trees {
+      height: 64%;
+    }
+
+    .pine {
+      filter: drop-shadow(0 9px 10px rgba(3, 14, 17, 0.44));
+    }
+
+    .pine::before {
+      clip-path: polygon(
+        51% 0, 57% 13%, 70% 25%, 62% 25%, 83% 43%, 72% 44%,
+        94% 67%, 79% 67%, 91% 82%, 58% 79%, 59% 100%, 41% 100%,
+        42% 79%, 10% 83%, 23% 67%, 7% 68%, 29% 44%, 17% 44%,
+        38% 25%, 30% 25%, 44% 12%
+      );
+      background:
+        repeating-linear-gradient(155deg, rgba(211, 228, 213, 0.07) 0 1px, transparent 1px 5px),
+        linear-gradient(100deg, #234b3c 0%, #416653 35%, #244738 70%, #142e29 100%);
+      box-shadow: inset 8px 0 12px rgba(207, 228, 213, 0.08);
+    }
+
+    .pine::after {
+      width: 10%;
+      background: linear-gradient(90deg, #382d26, #74533b 52%, #332820);
+    }
+
+    .pine-1 { left: 7%; transform: scale(0.74); }
+    .pine-2 { left: 18%; transform: scale(1.02); }
+    .pine-3 { right: 12%; transform: scale(0.9); }
+    .pine-4 { left: 1%; transform: scale(0.58); opacity: 0.84; z-index: 0; }
+    .pine-5 { right: 1%; transform: scale(0.62); opacity: 0.82; z-index: 0; }
+
+    .moon {
+      background:
+        radial-gradient(ellipse 23% 18% at 35% 36%, rgba(98, 109, 119, 0.3) 0%, transparent 100%),
+        radial-gradient(ellipse 17% 14% at 65% 58%, rgba(103, 113, 121, 0.24) 0%, transparent 100%),
+        radial-gradient(circle at 32% 28%, #f6f3e8 0%, #e4e2d8 38%, #b8c0c6 73%, #65717e 100%);
+      box-shadow:
+        inset -8px -8px 14px rgba(11, 18, 26, 0.58),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.45),
+        0 0 22px rgba(220, 232, 236, 0.44),
+        0 0 54px rgba(185, 210, 224, 0.16);
+    }
+
+    .moon::after {
+      background: radial-gradient(circle, rgba(218, 231, 237, 0.28) 0%, rgba(155, 184, 201, 0.1) 44%, transparent 72%);
+    }
+
+    .holiday-lights path {
+      stroke: rgba(13, 25, 30, 0.76);
+      stroke-width: 1.6;
+    }
+
+    .holiday-bulb {
+      width: clamp(6px, 0.72vw, 10px);
+      box-shadow: 0 0 5px 1px var(--bulb-glow), 0 0 13px 3px var(--bulb-glow);
+      animation-duration: 3.2s;
+    }
+
+    .holiday-ornament {
+      width: clamp(34px, 4vw, 58px);
+      background:
+        radial-gradient(ellipse at 32% 24%, rgba(255, 255, 255, 0.5), transparent 23%),
+        radial-gradient(circle at 36% 32%, #c66b62, #a9363d 60%, #592c35);
+      box-shadow:
+        inset -7px -8px 12px rgba(35, 10, 14, 0.3),
+        0 8px 18px rgba(4, 12, 20, 0.24),
+        0 0 16px rgba(224, 131, 109, 0.12);
+      animation-duration: 7s;
+    }
+
+    .ornament-right {
+      background:
+        radial-gradient(ellipse at 32% 24%, rgba(255, 255, 255, 0.5), transparent 23%),
+        radial-gradient(circle at 36% 32%, #83a28c, #3f6954 60%, #243d35);
+      box-shadow:
+        inset -7px -8px 12px rgba(3, 20, 14, 0.3),
+        0 8px 18px rgba(4, 12, 20, 0.24),
+        0 0 16px rgba(122, 176, 142, 0.12);
+    }
+
+    @keyframes ornament-swing {
+      from { rotate: -3deg; }
+      to { rotate: 3deg; }
+    }
+
+    .snowflake {
+      top: -8vh;
+      width: clamp(2px, 0.3vw, 4px);
+      height: clamp(2px, 0.3vw, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(235, 245, 249, 0.72) 58%, transparent 100%);
+      opacity: var(--flake-alpha, 0.8);
+      font-size: 0;
+      text-shadow: none;
+      filter: drop-shadow(0 0 3px rgba(226, 239, 244, 0.38));
+      animation-timing-function: linear;
+    }
+
+    .cloud {
+      background: radial-gradient(ellipse at 50% 60%, rgba(218, 228, 235, 0.24) 0%, rgba(202, 217, 226, 0.08) 55%, transparent 78%);
+      filter: blur(15px);
+      mix-blend-mode: screen;
+    }
+
+    .cloud-2 { opacity: 0.42; }
+    .cloud-3 { opacity: 0.3; }
+
+    .firefly {
+      width: 2px;
+      height: 2px;
+      background: #ffe8c7;
+      box-shadow: 0 0 7px 2px rgba(255, 220, 165, 0.42);
+    }
+
+    @keyframes flake-drift {
+      0% { transform: translate3d(0, -8vh, 0); }
+      25% { transform: translate3d(12px, 18vh, 0); }
+      50% { transform: translate3d(-8px, 44vh, 0); }
+      75% { transform: translate3d(14px, 72vh, 0); }
+      100% { transform: translate3d(-5px, 112vh, 0); }
+    }
+
+    .center-hub {
+      gap: clamp(16px, 2.8vmin, 26px);
+      margin-top: 2vh;
+      padding: clamp(16px, 2.5vw, 30px);
+    }
+
+    .brand-logo {
+      width: clamp(190px, 31vmin, 286px);
+    }
+
+    .countdown-group {
+      gap: clamp(12px, 1.9vmin, 16px);
+    }
+
+    .countdown-label-top,
+    .countdown-date-bottom {
+      letter-spacing: 0.16em;
+      font-weight: 500;
+    }
+
+    .countdown-label-top {
+      font-size: clamp(0.7rem, 1.45vmin, 0.84rem);
+    }
+
+    .countdown-date-bottom {
+      font-size: clamp(0.65rem, 1.25vmin, 0.76rem);
+      letter-spacing: 0.12em;
+    }
+
+    .countdown-shell {
+      padding: clamp(17px, 2.8vmin, 25px) clamp(22px, 4.4vmin, 42px);
+      border-radius: 18px;
+      border-color: rgba(226, 219, 198, 0.24);
+      backdrop-filter: blur(20px) saturate(115%);
+      -webkit-backdrop-filter: blur(20px) saturate(115%);
+    }
+
+    @keyframes shell-theme {
+      0%, 100% {
+        background: rgba(21, 26, 34, 0.68);
+        border-color: rgba(222, 198, 166, 0.26);
+        box-shadow: 0 18px 48px rgba(2, 8, 15, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      18%, 34% {
+        background: rgba(30, 44, 55, 0.62);
+        border-color: rgba(227, 232, 226, 0.3);
+        box-shadow: 0 18px 46px rgba(10, 26, 39, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      50% {
+        background: rgba(37, 27, 35, 0.68);
+        border-color: rgba(230, 190, 170, 0.28);
+        box-shadow: 0 18px 48px rgba(17, 8, 16, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      62%, 88% {
+        background: rgba(12, 23, 35, 0.72);
+        border-color: rgba(188, 211, 221, 0.3);
+        box-shadow: 0 20px 52px rgba(0, 5, 12, 0.46), 0 0 34px rgba(169, 200, 215, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    @keyframes caption-theme {
+      0%, 100% { color: rgba(246, 235, 220, 0.92); text-shadow: 0 2px 12px rgba(7, 11, 18, 0.6); }
+      18%, 34% { color: rgba(249, 250, 248, 0.94); text-shadow: 0 2px 12px rgba(15, 30, 43, 0.42); }
+      50% { color: rgba(248, 230, 219, 0.92); text-shadow: 0 2px 12px rgba(42, 14, 21, 0.56); }
+      62%, 88% { color: rgba(235, 243, 246, 0.94); text-shadow: 0 2px 12px rgba(0, 8, 16, 0.62); }
+    }
+
+    @keyframes value-theme {
+      0%, 100% { color: #fffaf3; text-shadow: 0 2px 12px rgba(32, 13, 17, 0.4); }
+      18%, 34% { color: #fff; text-shadow: 0 2px 12px rgba(8, 25, 38, 0.36); }
+      50% { color: #fff9f3; text-shadow: 0 2px 12px rgba(48, 15, 22, 0.42); }
+      62%, 88% { color: #f5f8f8; text-shadow: 0 2px 12px rgba(0, 5, 12, 0.5); }
+    }
+
+    @keyframes unit-theme {
+      0%, 100% { color: rgba(235, 219, 208, 0.9); }
+      18%, 34% { color: rgba(234, 241, 243, 0.92); }
+      50% { color: rgba(236, 215, 208, 0.9); }
+      62%, 88% { color: rgba(201, 218, 226, 0.92); }
+    }
+
+    @media (max-width: 560px) {
+      .center-hub {
+        gap: 16px;
+        margin-top: 1vh;
+        padding: 12px 10px;
+      }
+
+      .brand-logo {
+        width: clamp(164px, 48vw, 214px);
+      }
+
+      .countdown-shell {
+        padding: 12px 13px;
+        border-radius: 15px;
+      }
+
+      .time-block {
+        min-width: clamp(43px, 13vw, 49px);
+      }
+
+      .countdown-date-bottom {
+        max-width: 88vw;
+        line-height: 1.6;
+      }
+
+      .holiday-ornament {
+        top: 72px;
+      }
+
+      .ornament-left { left: 5%; }
+      .ornament-right { right: 5%; }
+    }
+
+    @media (max-height: 500px) {
+      .center-hub {
+        gap: 10px;
+        margin-top: -3vh;
+      }
+
+      .brand-logo {
+        width: 152px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1094,9 +1417,11 @@
       <div class="horizon-mist"></div>
       <div class="snow-cover"></div>
       <div class="christmas-trees">
+        <span class="pine pine-4"></span>
         <span class="pine pine-1"></span>
         <span class="pine pine-2"></span>
         <span class="pine pine-3"></span>
+        <span class="pine pine-5"></span>
       </div>
 
       <!-- Solid Opaque Horizon Occluder (prevents orbit track / sun bleed during crossfades) -->
@@ -1385,18 +1710,18 @@
 
       function buildStars() {
         const area = width * height;
-        const count = Math.min(220, Math.max(80, Math.floor(area / 7000)));
+        const count = Math.min(150, Math.max(50, Math.floor(area / 9000)));
         stars = new Array(count);
 
         for (let i = 0; i < count; i++) {
           stars[i] = {
             x: Math.random() * width,
             y: Math.random() * (height * 0.82),
-            r: Math.random() * 2.6 + 0.7,
-            alpha: Math.random() * 0.55 + 0.45,
-            speed: Math.random() * 0.014 + 0.006,
-            fallSpeed: Math.random() * 0.34 + 0.18,
-            driftX: (Math.random() - 0.5) * 0.38,
+            r: Math.random() * 0.8 + 0.35,
+            alpha: Math.random() * 0.36 + 0.3,
+            speed: Math.random() * 0.007 + 0.003,
+            fallSpeed: Math.random() * 0.018 + 0.006,
+            driftX: (Math.random() - 0.5) * 0.08,
             phase: Math.random() * Math.PI * 2,
             color: Math.random() < 0.2 ? "218, 240, 255" : "255, 255, 255"
           };
