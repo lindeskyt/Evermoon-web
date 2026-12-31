@@ -903,7 +903,7 @@
     .orbit-track, .orbit-arm, .celestial,
     .terrain-night, .terrain-dawn, .terrain-day, .terrain-sunset,
     .horizon-mist, .fireflies, .brand-logo,
-    .time-value, .time-unit {
+    .time-value, .time-unit, .sun {
       animation-delay: var(--sync-start, 0s);
     }
 
@@ -1064,6 +1064,16 @@
 
     .orbit-track { display: none; }
     .sky-layer { animation-timing-function: ease-in-out; }
+    .sun {
+      animation: sun-horizon-fade var(--cycle-duration) ease-in-out infinite;
+    }
+
+    @keyframes sun-horizon-fade {
+      0%, 50%, 100% { opacity: 0; }
+      2%, 48% { opacity: 0.3; }
+      4%, 46% { opacity: 0.7; }
+      6%, 44% { opacity: 1; }
+    }
 
     @keyframes fade-night {
       0%, 50%, 100% { opacity: 0; }
@@ -1097,6 +1107,16 @@
       42%, 58% { opacity: 0.35; }
       46%, 54% { opacity: 0.75; }
       50% { opacity: 1; }
+    }
+
+    @media (max-width: 800px) {
+      @keyframes sun-horizon-fade {
+        0%, 50%, 100% { opacity: 0; }
+        2%, 48% { opacity: 0.25; }
+        4%, 46% { opacity: 0.55; }
+        6%, 44% { opacity: 0.85; }
+        8%, 42% { opacity: 1; }
+      }
     }
 
     .snow-cover {
