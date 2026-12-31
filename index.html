@@ -52,7 +52,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: clamp(48px, 8vw, 88px);
+      height: clamp(84px, 8vw, 88px);
       z-index: 20;
       pointer-events: none;
       overflow: hidden;
@@ -405,22 +405,6 @@
       transform: translate(-50%, -50%) translateZ(0);
       z-index: 5;
       pointer-events: none;
-    }
-
-    .orbit-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      animation: track-visibility var(--cycle-duration) linear infinite;
-    }
-
-    @keyframes track-visibility {
-      0%   { border-color: rgba(255, 224, 178, 0.24); }
-      25%  { border-color: rgba(255, 255, 255, 0.3); }
-      50%  { border-color: rgba(255, 198, 152, 0.24); }
-      75%  { border-color: rgba(139, 255, 120, 0.2); }
-      100% { border-color: rgba(255, 224, 178, 0.24); }
     }
 
     .orbit-arm {
@@ -1047,27 +1031,27 @@
 
     .sky-night {
       background:
-        radial-gradient(ellipse 48% 42% at 68% 65%, rgba(194, 215, 225, 0.13) 0%, rgba(96, 129, 153, 0.07) 44%, transparent 76%),
-        radial-gradient(ellipse 62% 48% at 23% 34%, rgba(66, 91, 123, 0.12) 0%, transparent 70%),
-        linear-gradient(180deg, #07111f 0%, #0b1a2b 48%, #182b3d 78%, #8199a6 100%);
+        radial-gradient(ellipse 54% 36% at 70% 74%, rgba(174, 193, 204, 0.09) 0%, rgba(96, 129, 153, 0.04) 52%, transparent 82%),
+        radial-gradient(ellipse 62% 48% at 23% 34%, rgba(66, 91, 123, 0.08) 0%, transparent 76%),
+        linear-gradient(180deg, #07111f 0%, #0a1727 28%, #102032 58%, #182b3a 82%, #536976 100%);
     }
 
     .sky-dawn {
       background:
-        radial-gradient(ellipse 72% 45% at 14% 84%, rgba(224, 152, 126, 0.38) 0%, rgba(147, 78, 82, 0.18) 38%, transparent 76%),
-        linear-gradient(180deg, #18243a 0%, #38475e 42%, #685a6a 76%, #a4786a 100%);
+        radial-gradient(ellipse 78% 40% at 14% 88%, rgba(218, 147, 121, 0.34) 0%, rgba(166, 100, 91, 0.14) 42%, transparent 78%),
+        linear-gradient(180deg, #17253b 0%, #2b3a4d 28%, #53616b 58%, #877879 82%, #b38d7d 100%);
     }
 
     .sky-day {
       background:
-        radial-gradient(ellipse 88% 48% at 50% 82%, rgba(231, 241, 242, 0.34) 0%, rgba(158, 186, 202, 0.18) 48%, transparent 78%),
-        linear-gradient(180deg, #13263c 0%, #27445a 48%, #506778 82%, #83949b 100%);
+        radial-gradient(ellipse 92% 42% at 50% 86%, rgba(222, 231, 229, 0.22) 0%, rgba(174, 195, 199, 0.1) 52%, transparent 82%),
+        linear-gradient(180deg, #304a61 0%, #506a7d 30%, #78909c 62%, #a6b5b7 84%, #c1c9c4 100%);
     }
 
     .sky-sunset {
       background:
-        radial-gradient(ellipse 72% 46% at 86% 84%, rgba(218, 142, 113, 0.42) 0%, rgba(126, 57, 67, 0.2) 39%, transparent 76%),
-        linear-gradient(180deg, #151d32 0%, #303c56 42%, #694e58 76%, #9a6e5d 100%);
+        radial-gradient(ellipse 78% 40% at 86% 88%, rgba(211, 135, 106, 0.36) 0%, rgba(139, 72, 73, 0.16) 42%, transparent 78%),
+        linear-gradient(180deg, #151e33 0%, #2b374f 28%, #514b59 58%, #765b61 82%, #a77965 100%);
     }
 
     .earth-landscape > .terrain-theme {
@@ -1078,12 +1062,41 @@
       filter: saturate(0.62) brightness(0.84) contrast(1.06);
     }
 
-    @keyframes track-visibility {
-      0% { border-color: rgba(255, 224, 178, 0.08); }
-      25% { border-color: rgba(255, 255, 255, 0.1); }
-      50% { border-color: rgba(255, 198, 152, 0.08); }
-      75% { border-color: rgba(190, 213, 221, 0.08); }
-      100% { border-color: rgba(255, 224, 178, 0.08); }
+    .orbit-track { display: none; }
+    .sky-layer { animation-timing-function: ease-in-out; }
+
+    @keyframes fade-night {
+      0%, 50%, 100% { opacity: 0; }
+      54%, 96% { opacity: 0.12; }
+      58%, 92% { opacity: 0.4; }
+      62%, 88% { opacity: 0.75; }
+      66%, 84% { opacity: 1; }
+      70%, 80% { opacity: 1; }
+      75% { opacity: 1; }
+    }
+
+    @keyframes fade-day {
+      0%, 50%, 100% { opacity: 0; }
+      4%, 46% { opacity: 0.12; }
+      8%, 42% { opacity: 0.4; }
+      12%, 38% { opacity: 0.75; }
+      16%, 34% { opacity: 1; }
+      20%, 25%, 30% { opacity: 1; }
+    }
+
+    @keyframes fade-dawn {
+      0%, 100% { opacity: 1; }
+      4%, 96% { opacity: 0.75; }
+      8%, 92% { opacity: 0.35; }
+      12%, 88% { opacity: 0; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes fade-sunset {
+      0%, 38%, 62%, 100% { opacity: 0; }
+      42%, 58% { opacity: 0.35; }
+      46%, 54% { opacity: 0.75; }
+      50% { opacity: 1; }
     }
 
     .snow-cover {
