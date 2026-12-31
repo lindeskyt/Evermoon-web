@@ -289,21 +289,23 @@
       z-index: 4;
       pointer-events: none;
       mix-blend-mode: screen;
-      will-change: opacity, transform;
+      will-change: opacity, background-position;
     }
 
     .light-scatter-sun {
-      background: radial-gradient(circle at 50% 62%, rgba(255, 224, 150, 0.32) 0%, rgba(255, 168, 76, 0.12) 32%, transparent 62%);
+      background-image: radial-gradient(ellipse 75vw 72vh at 50% 62%, rgba(255, 224, 150, 0.32) 0%, rgba(255, 168, 76, 0.12) 32%, transparent 62%);
+      background-size: 168% 132%;
+      background-repeat: no-repeat;
       animation: sun-scatter-move var(--cycle-duration) linear infinite;
     }
 
     @keyframes sun-scatter-move {
-      0%   { opacity: 0.95; transform: translateX(-34%) translateY(18%) translateZ(0); }
-      25%  { opacity: 0.52; transform: translateX(0%)   translateY(-14%) translateZ(0); }
-      50%  { opacity: 0.95; transform: translateX(34%)  translateY(18%) translateZ(0); }
-      58%  { opacity: 0.0;  transform: translateX(42%)  translateY(28%) translateZ(0); }
-      94%  { opacity: 0.0;  transform: translateX(-42%) translateY(28%) translateZ(0); }
-      100% { opacity: 0.95; transform: translateX(-34%) translateY(18%) translateZ(0); }
+      0%   { opacity: 0.95; background-position: 100% 6%; }
+      25%  { opacity: 0.52; background-position: 50% 100%; }
+      50%  { opacity: 0.95; background-position: 0% 6%; }
+      58%  { opacity: 0.0;  background-position: 0% 0%; }
+      94%  { opacity: 0.0;  background-position: 100% 0%; }
+      100% { opacity: 0.95; background-position: 100% 6%; }
     }
 
     /* Soft Drifting Clouds (Day / Dawn / Sunset) */
